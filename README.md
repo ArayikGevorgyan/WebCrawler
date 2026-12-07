@@ -70,49 +70,6 @@ flowchart TD
     K -->|No| C
 ```
 
-## System Architecture
-
-```mermaid
-flowchart TD
-    A["User / main.py"] --> B
-
-    subgraph Crawler["crawler.py"]
-        B["Crawler Controller"]
-        B --> C["URL Normalization"]
-        C --> D["Visited URL Set"]
-        D --> E["Host Queues"]
-        E --> F["Host Scheduler"]
-
-        F --> G["Worker Thread 1"]
-        F --> H["Worker Thread 2"]
-        F --> I["Worker Thread N"]
-
-        J["Thread Synchronization"] --- D
-        J --- F
-
-        K["Pause / Resume / Stop"] --> B
-        L["Live Statistics"] --- B
-    end
-
-    G --> M["FakeWeb"]
-    H --> M
-    I --> M
-
-    M --> N{"Fetch successful?"}
-    N -->|Yes| O["Extract new links"]
-    O --> C
-    N -->|No| P["Retry Handler"]
-    P -->|Retry allowed| E
-    P -->|Limit reached| Q["Failed URL"]
-
-    B --> R["Final Crawl Result"]
-
-    S["test_crawler.py"] -.-> B
-    T["benchmark.py"] -.-> B
-    U["naive_crawler.py"] -.-> V["Race Condition Demo"]
-```
-
-
 The scheduler owns the discovery set and coordinates work using a condition variable. Worker threads perform simulated fetches and report results. A host that is temporarily unavailable does not occupy a worker merely to wait for its rate limit.
 
 ### Key concurrency mechanisms
