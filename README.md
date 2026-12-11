@@ -60,7 +60,7 @@ flowchart TD
     D --> E{Host eligible?}
     E -->|Yes| F[Thread pool]
     E -->|No| D
-    F --> G[FakeWeb]
+    F --> G[Web]
     G -->|Success| H[Collect discovered links]
     G -->|Failure| I{Retries remaining?}
     I -->|Yes| C
