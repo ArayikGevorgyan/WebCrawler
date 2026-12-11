@@ -2,8 +2,6 @@
 
 A Python web crawler explores a simulated web using multiple threads while preventing duplicate requests, respecting per-host limits and detecting when crawling is complete.
 
-The project runs entirely offline using `FakeWeb`. No real websites are contacted and no third-party packages are required.
-
 ## Features
 
 - Concurrent fetching with a configurable thread pool.
